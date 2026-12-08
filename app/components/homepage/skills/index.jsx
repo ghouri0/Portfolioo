@@ -1,88 +1,122 @@
-// @flow strict
 "use client";
 
-import { skillsData } from "@/utils/data/skills";
-import { skillsImage } from "@/utils/skill-image";
-import Image from "next/image";
-import { motion, useAnimationFrame } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import {
+  FaCloud,
+  FaCreditCard,
+  FaPlug,
+} from "react-icons/fa6";
+import {
+  SiAmazons3,
+  SiAngular,
+  SiAsana,
+  SiCss3,
+  SiDigitalocean,
+  SiDocker,
+  SiExpress,
+  SiFirebase,
+  SiGit,
+  SiGithubactions,
+  SiGooglecloud,
+  SiGraphql,
+  SiHtml5,
+  SiJavascript,
+  SiJira,
+  SiJsonwebtokens,
+  SiMapbox,
+  SiMongodb,
+  SiMui,
+  SiMysql,
+  SiNestjs,
+  SiNextdotjs,
+  SiNginx,
+  SiNodedotjs,
+  SiOpenai,
+  SiOpenjdk,
+  SiPostgresql,
+  SiPostman,
+  SiReact,
+  SiRedis,
+  SiRedux,
+  SiSequelize,
+  SiSocketdotio,
+  SiStripe,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
+import { skillGroups } from "@/utils/data/skills";
+import SectionHeading from "../../helper/section-heading";
 
-function Skills() {
-  const containerRef = useRef(null);
-  const x = useRef(0);
+const icons = {
+  react: SiReact, nextjs: SiNextdotjs, angular: SiAngular, typescript: SiTypescript,
+  javascript: SiJavascript, tailwind: SiTailwindcss, mui: SiMui, redux: SiRedux,
+  html: SiHtml5, css: SiCss3, node: SiNodedotjs, nest: SiNestjs, express: SiExpress,
+  graphql: SiGraphql, api: FaPlug, socket: SiSocketdotio, jwt: SiJsonwebtokens,
+  java: SiOpenjdk, mongodb: SiMongodb, postgres: SiPostgresql, mysql: SiMysql,
+  redis: SiRedis, supabase: SiSupabase, firebase: SiFirebase, sequelize: SiSequelize,
+  openai: SiOpenai, stripe: SiStripe, payments: FaCreditCard, mapbox: SiMapbox,
+  cloud: FaCloud, gcp: SiGooglecloud, s3: SiAmazons3, digitalocean: SiDigitalocean,
+  docker: SiDocker, nginx: SiNginx, cicd: SiGithubactions, git: SiGit,
+  postman: SiPostman, jira: SiJira, asana: SiAsana,
+};
 
-  useAnimationFrame((t, delta) => {
-    if (!containerRef.current) return;
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.035 } } };
+const pop = {
+  hidden: { opacity: 0, scale: 0.85, y: 8 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 380, damping: 24 } },
+};
 
-    // Speed control
-    x.current -= delta * 0.03;
-
-    // Reset for seamless loop
-    if (Math.abs(x.current) >= containerRef.current.scrollWidth / 2) {
-      x.current = 0;
-    }
-
-    containerRef.current.style.transform = `translateX(${x.current}px)`;
-  });
-
+export default function Skills() {
   return (
-    <section id="skills" className="relative my-20 overflow-hidden">
-      {/* Header */}
-      <div className="flex flex-col items-center mb-10">
-        <h2 className="text-3xl sm:text-4xl font-semibold text-white text-center">
-          My Technical Skills
-        </h2>
-        <p className="mt-2 text-sm sm:text-base text-white/60 text-center max-w-xl">
-          Technologies and tools I use to build scalable, modern applications.
-        </p>
-        <div className="mt-4 w-24 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full" />
-      </div>
+    <section id="skills" className="section">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Skills"
+          title="The toolbox"
+          text="Technologies I use to design, build and ship, grouped by what they're for."
+        />
 
-      {/* Fade edges */}
-      {/* <div className="pointer-events-none absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-[#07120f] to-transparent z-10" />
-      <div className="pointer-events-none absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-[#07120f] to-transparent z-10" /> */}
-
-      {/* Ticker */}
-      <div className="relative overflow-hidden">
-        <motion.div
-          ref={containerRef}
-          className="flex w-max gap-6 px-6"
-          whileHover={{ animationPlayState: "paused" }}
-        >
-          {[...skillsData, ...skillsData].map((skill, index) => (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group, gi) => (
             <motion.div
-              key={`${skill}-${index}`}
-              whileHover={{ y: -8, scale: 0.85 }}
-              transition={{ type: "tween" , stiffness: 250, damping: 20 }}
-              className="group"
+              key={group.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: (gi % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="card-soft p-5 sm:p-6"
             >
-              <div className="w-36 sm:w-40 rounded-xl border border-emerald-900/30 p-5 flex flex-col items-center justify-center transition-all duration-300 group-hover:border-emerald-400/50 group-hover:shadow-[0_15px_40px_-15px_rgba(16,185,129,0.4)]">
-                
-                {/* Icon */}
-                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-emerald-900/10 mb-3">
-                  <Image
-                    src={skillsImage(skill)?.src}
-                    alt={skill}
-                    width={40}
-                    height={40}
-                    className="object-contain"
-                  />
-                </div>
+              <h3 className="text-lg font-semibold">{group.title}</h3>
+              <p className="text-sm text-muted">{group.blurb}</p>
 
-                {/* Text */}
-                <p className="text-sm text-white font-medium text-center">
-                  {skill}
-                </p>
-
-                {/* Accent */}
-                <div className="mt-2 w-10 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full opacity-70 group-hover:opacity-100 transition-opacity" />
-              </div>
+              <motion.ul
+                variants={container}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-40px" }}
+                className="mt-4 flex flex-wrap gap-2"
+              >
+                {group.items.map((item) => {
+                  const Icon = icons[item.icon] ?? FaPlug;
+                  return (
+                    <motion.li
+                      key={item.name}
+                      variants={pop}
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="chip cursor-default py-1.5 transition-colors hover:border-sage-300 hover:bg-sage-50"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-sage-600" aria-hidden />
+                      {item.name}
+                    </motion.li>
+                  );
+                })}
+              </motion.ul>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-
-export default Skills;

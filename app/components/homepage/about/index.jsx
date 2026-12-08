@@ -1,66 +1,67 @@
-// @flow strict
+import Reveal from "../../helper/reveal";
+import SectionHeading from "../../helper/section-heading";
+import { personalData } from "@/utils/data/personal-data";
+import { FaBolt, FaCreditCard, FaWandMagicSparkles } from "react-icons/fa6";
 
-import { personalData } from "../../../../utils/data/personal-data.js";
-import Image from "next/image";
+const stats = [
+  { value: "3+", label: "Years building production apps" },
+  { value: "7", label: "Featured projects" },
+  { value: "IBM", label: "Full-Stack JavaScript certified" },
+];
 
-function AboutSection() {
+const focus = [
+  {
+    Icon: FaBolt,
+    title: "Full-stack products",
+    text: "From database design to polished UI with React, Next.js, Node.js, NestJS and GraphQL.",
+  },
+  {
+    Icon: FaCreditCard,
+    title: "Payments & real-time",
+    text: "Stripe, Stripe Connect and Revolut flows, escrow, split payouts and WebSocket chat.",
+  },
+  {
+    Icon: FaWandMagicSparkles,
+    title: "AI-powered features",
+    text: "LLM and OpenAI integrations: itineraries, resume analysis and personalized recommendations.",
+  },
+];
+
+export default function AboutSection() {
   return (
-    <section
-      id="about"
-      className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 flex flex-col lg:flex-row items-center gap-10 lg:gap-16"
-    >
-      {/* ================= IMAGE ================= */}
-      <div className="flex-shrink-0 flex justify-center lg:justify-start">
-        <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-emerald-500">
-          <Image
-            src={personalData.profile}
-            alt="Muhammad Ali"
-            fill
-            className=" object-cover p-1.5 rounded-full"
-          />
-        </div>
-      </div>
+    <section id="about" className="section">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="About me"
+          title="Reliable products, made with care"
+          text={personalData.description}
+        />
 
-      {/* ================= TEXT ================= */}
-      <div className="flex-1 flex flex-col gap-4 text-center lg:text-left">
-        {/* Section Header */}
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">
-            About Me
-          </p>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-white">
-            Building Reliable Web Products
-          </h2>
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.08}>
+              <div className="card-soft h-full p-3 text-center sm:p-5 sm:text-left">
+                <p className="font-display text-2xl font-semibold text-sage-600 sm:text-4xl">{s.value}</p>
+                <p className="mt-1 text-[11px] leading-snug text-muted sm:text-sm">{s.label}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
-        {/* Description */}
-        <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-          {personalData.description}
-        </p>
-        {/* <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-          I enjoy working across the entire product lifecycle — from planning
-          and architecture to development, optimization, and deployment. I value
-          clean code, thoughtful UX, and collaboration within fast-moving teams.
-        </p> */}
-        {/* Highlights */}
-        <div className="mt-4 flex flex-wrap gap-3 justify-center lg:justify-start">
-          {[
-            "Full-Stack Development",
-            "Scalable Architecture",
-            "Performance-Focused",
-            "Team Collaboration",
-          ].map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-emerald-900/40 bg-emerald-900/10 px-3 py-1 text-xs sm:text-sm text-emerald-300"
-            >
-              {item}
-            </span>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {focus.map(({ Icon, title, text }, i) => (
+            <Reveal key={title} delay={0.1 + i * 0.08}>
+              <div className="card-soft h-full p-6 transition-transform duration-300 hover:-translate-y-1">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-sage-600">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   );
 }
-
-export default AboutSection;

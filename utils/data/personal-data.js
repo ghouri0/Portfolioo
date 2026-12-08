@@ -2,18 +2,17 @@ export const personalData = {
   name: "Muhammad Ali",
   profile: "/profile.png",
   designation: "Full Stack Developer",
+  tagline: "Full-stack developer building calm, fast and thoughtful web products.",
+  intro:
+    "I design and ship scalable web apps with React, Next.js and Node.js, from payment flows and real-time chat to AI-powered features.",
   description:
-    "Full Stack Developer with hands on experience of building scalable and responsive web applications using the MERN stack and modern JavaScript frameworks. Skilled in developing complex features such as payment integrations, Web Socket-based real-time communication, and Graph QL APIs. Experienced in optimizing performance, enhancing UI/UX, and collaborating effectively with cross-functional teams. Proficient in managing CI/CD pipelines and deploying applications on Digital Ocean and Heroku. Committed to writing clean, maintainable code and delivering user-focused, high-quality solutions.",
+    "Full Stack Developer with 3+ years of experience building scalable, production-ready web applications with the MERN stack, Next.js, NestJS and GraphQL. I enjoy the hard, practical parts of a product: payment integrations (Stripe, Stripe Connect, Revolut), WebSocket-based real-time communication, LLM and OpenAI features, and performance work. I deploy and maintain apps on DigitalOcean with CI/CD, and I care about clean, maintainable code and interfaces people actually enjoy using.",
   email: "alimuhammadghouri0@gmail.com",
   phone: "+923121531106",
   address: "Rawalpindi, Pakistan - 4600 ",
   github: "https://github.com/ghouri0",
-  // facebook: "https://www.facebook.com/abusaid.riyaz/",
   linkedIn: "https://www.linkedin.com/in/muhammad-ali1122/",
-  // twitter: "https://twitter.com/said7388",
-  // stackOverflow: "https://stackoverflow.com/users/16840768/abu-said",
-  // leetcode: "https://leetcode.com/said3812/",
   devUsername: "muhammadali",
-  resume:
-    "https://drive.google.com/file/d/13TzOwBisaqILlWnQ8EtxxLK4zwUGFCx5/view?usp=sharing",
+  resume: "/CV.pdf",
+  siteUrl: "https://muhammad-ali-gold.vercel.app",
 };

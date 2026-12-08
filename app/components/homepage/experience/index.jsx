@@ -1,62 +1,67 @@
-// @flow strict
+"use client";
 
-import React from "react";
+import { motion } from "framer-motion";
 import { experiences } from "@/utils/data/experience";
-import { BsPersonWorkspace } from "react-icons/bs";
+import SectionHeading from "../../helper/section-heading";
 
-function Experience() {
+export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20"
-    >
-      {/* Section Header */}
-      <div className="flex flex-col items-center mb-12">
-        <p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">
-          Experience
-        </p>
-        <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-white text-center">
-          Professional Journey
-        </h2>
-        <div className="mt-3 w-24 h-[2px] bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full" />
-      </div>
+    <section id="experience" className="section">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Experience"
+          title="Where I've been building"
+          text="Three roles, from internship to engineer, all shipping real products."
+        />
 
-      {/* Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {experiences.map((exp) => (
-          <div
-            key={exp.id}
-            className="flex flex-col items-start bg-[#0f1f1a] border border-emerald-900/30 rounded-xl p-6 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_8px_25px_rgba(16,185,129,0.2)]"
-          >
-            {/* Icon and Duration */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-emerald-500/10 rounded-full text-emerald-400">
-                <BsPersonWorkspace size={24} />
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-emerald-300">
-                {exp.duration}
+        <ol className="relative ml-3 border-l border-sage-200 sm:ml-4">
+          {experiences.map((exp, i) => (
+            <motion.li
+              key={exp.id}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="relative pb-8 pl-6 last:pb-0 sm:pl-10"
+            >
+              <span className="absolute -left-[7px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-sage-500 bg-paper">
+                {i === 0 && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-sage-500" />}
               </span>
-            </div>
 
-            {/* Title & Company */}
-            <div className="mb-2">
-              <p className="text-lg sm:text-xl font-semibold text-white">
-                {exp.title}
-              </p>
-              <p className="text-sm sm:text-base text-gray-300">{exp.company}</p>
-            </div>
+              <div className="card-soft p-5 transition-shadow duration-300 hover:shadow-lg sm:p-7">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="text-lg font-semibold sm:text-xl">{exp.title}</h3>
+                    <p className="text-sm text-sage-700">
+                      {exp.company} <span className="text-muted">· {exp.location}</span>
+                    </p>
+                  </div>
+                  <span className="mt-1 w-fit rounded-full bg-sage-100 px-3 py-1 text-xs font-medium text-sage-700 sm:mt-0">
+                    {exp.duration}
+                  </span>
+                </div>
 
-            {/* Optional Description */}
-            {exp.description && (
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed mt-2">
-                {exp.description}
-              </p>
-            )}
-          </div>
-        ))}
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                  {exp.points.map((p) => (
+                    <li key={p} className="flex gap-2.5">
+                      <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-400" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {exp.stack.map((s) => (
+                    <span key={s} className="chip">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
-
-export default Experience;

@@ -1,41 +1,36 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FaArrowUp } from "react-icons/fa6";
 
-const DEFAULT_BTN_CLS =
-  "fixed bottom-8 right-6 z-50 flex items-center justify-center rounded-full \
-   bg-[#0f1e1a] border border-[#16f2b3]/30 text-[#16f2b3] \
-   p-4 shadow-lg shadow-black/30 backdrop-blur \
-   hover:bg-[#16f2b3]/10 hover:border-[#16f2b3]/60 hover:scale-110 \
-   transition-all duration-300 ease-out";
-
-const SCROLL_THRESHOLD = 50;
-
-const ScrollToTop = () => {
-  const [btnCls, setBtnCls] = useState(DEFAULT_BTN_CLS);
+// Desktop only: on mobile the bottom navigation already covers this.
+export default function ScrollToTop() {
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > SCROLL_THRESHOLD) {
-        setBtnCls(DEFAULT_BTN_CLS.replace(" hidden", ""));
-      } else {
-        setBtnCls(DEFAULT_BTN_CLS + " hidden");
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll, { passive: true });
-    };
+    const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const onClickBtn = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
   return (
-    <button className={btnCls} onClick={onClickBtn}>
-      <FaArrowUp />
-    </button>
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.9 }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+          className="fixed bottom-8 right-8 z-40 hidden h-12 w-12 items-center justify-center rounded-full border border-line bg-card text-sage-600 shadow-lg shadow-ink/10 md:flex"
+        >
+          <FaArrowUp />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
-};
-
-export default ScrollToTop;
+}
