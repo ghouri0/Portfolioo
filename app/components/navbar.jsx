@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   HiOutlineBriefcase,
@@ -12,14 +13,12 @@ import {
 } from "react-icons/hi2";
 import { personalData } from "@/utils/data/personal-data";
 
-const sections = ["hero", "about", "experience", "skills", "projects", "education", "contact"];
+const sections = ["hero", "projects", "about", "experience", "skills", "education", "blogs", "contact"];
 
 const desktopLinks = [
   { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
-  { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
-  { label: "Education", id: "education" },
+  { label: "Articles", id: "blogs", href: "/#blogs" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -57,6 +56,7 @@ const tabFor = (id) =>
 
 export default function Navbar() {
   const active = useActiveSection();
+  const pathname = usePathname();
   const activeTab = tabFor(active);
   const [scrolled, setScrolled] = useState(false);
 
@@ -77,25 +77,27 @@ export default function Navbar() {
       >
         <div className="container-x flex h-16 items-center justify-between">
           <Link href="/#hero" aria-label="Home" className="flex items-center gap-2.5">
-            <MALogo size={34} />
-            <span className="font-display text-lg font-semibold tracking-tight">Muhammad Ali</span>
+            <span className="flex h-9 w-9 items-center justify-center border border-line font-mono text-xs font-bold tracking-tight text-ink">MA</span>
+            <span className="font-mono text-sm font-semibold tracking-tight">Muhammad Ali</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {desktopLinks.map((item) => {
-              const isActive = active === item.id;
+              const isActive = item.id
+                ? active === item.id || (item.id === "blogs" && pathname.startsWith("/blog"))
+                : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.id}
-                  href={`/#${item.id}`}
-                  className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                    isActive ? "text-sage-700" : "text-muted hover:text-ink"
+                  href={item.href ?? `/#${item.id}`}
+                  className={`relative px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
+                    isActive ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="desktop-active"
-                      className="absolute inset-0 -z-10 rounded-full bg-sage-100"
+                      className="absolute inset-x-3 bottom-0 h-px bg-sage-600"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -108,7 +110,7 @@ export default function Navbar() {
           <a
             href={personalData.resume}
             download="Muhammad_Ali_Resume.pdf"
-            className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition hover:bg-sage-700 active:scale-95"
+            className="border border-line bg-card px-4 py-2 font-mono text-xs font-semibold text-ink transition-colors hover:bg-sage-100 active:scale-95"
           >
             Resume
           </a>
@@ -155,22 +157,3 @@ export default function Navbar() {
     </>
   );
 }
-
-const MALogo = ({ size = 40 }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden>
-    <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#ma-fill)" />
-    <path
-      d="M11 26V14L20 22L29 14V26"
-      stroke="#f7f4ec"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <defs>
-      <linearGradient id="ma-fill" x1="0" y1="0" x2="40" y2="40">
-        <stop offset="0%" stopColor="#5b8a6b" />
-        <stop offset="100%" stopColor="#375b45" />
-      </linearGradient>
-    </defs>
-  </svg>
-);

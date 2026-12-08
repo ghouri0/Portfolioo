@@ -1,61 +1,57 @@
-// @flow strict
-import { timeConverter } from '@/utils/time-converter';
-import Image from 'next/image';
-import Link from 'next/link';
-import { BsHeartFill } from 'react-icons/bs';
-import { FaCommentAlt } from 'react-icons/fa';
+import Image from "next/image";
+import Link from "next/link";
+import { HiOutlineArrowUpRight } from "react-icons/hi2";
 
-function BlogCard({ blog }) {
-
+export default function BlogCard({ article }) {
   return (
-    <div className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group"
-    >
-      <div className="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
+    <article className="group overflow-hidden rounded-[1.25rem] border border-line bg-card transition-colors hover:border-sage-400">
+      <Link
+        href={`/blog/${article.slug}`}
+        aria-label={`Read article: ${article.title}`}
+        className="relative block aspect-[16/10] overflow-hidden bg-sand"
+      >
         <Image
-          src={blog?.cover_image}
-          height={1080}
-          width={1920}
+          src={article.coverImage}
+          fill
+          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px"
           alt=""
-          className='h-full w-full group-hover:scale-110 transition-all duration-300'
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-      </div>
-      <div className="p-2 sm:p-3 flex flex-col">
-        <div className="flex justify-between items-center text-[#16f2b3] text-sm">
-          <p>{timeConverter(blog.published_at)}</p>
-          <div className="flex items-center gap-3">
-            <p className="flex items-center gap-1">
-              <BsHeartFill />
-              <span>{blog.public_reactions_count}</span>
-            </p>
-            {blog.comments_count > 0 &&
-              <p className="flex items-center gap-1">
-                <FaCommentAlt />
-                <span>{blog.comments_count}</span>
-              </p>
-            }
-          </div>
-        </div>
-        <Link target='_blank' href={blog.url}>
-          <p className='my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500'>
-            {blog.title}
-          </p>
-        </Link>
-        <p className='mb-2 text-sm text-[#16f2b3]'>
-          {`${blog.reading_time_minutes} Min Read`}
-        </p>
-        <p className='text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3'>
-          {blog.description}
-        </p>
-        {/* <div className="">
-          <Link target='_blank' href={blog.url}>
-            <button className='bg-violet-500 text-white px-3 py-1.5 rounded-full text-xs'>
-              Read More
-            </button>
-          </Link>
-        </div> */}
-      </div>
-    </div>
-  );
-};
+      </Link>
 
-export default BlogCard;
+      <div className="flex h-full flex-col p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+          <p>{article.category}</p>
+          <p>{article.readTime}</p>
+        </div>
+        <Link
+          href={`/blog/${article.slug}`}
+          className="mt-3 text-ink transition-colors group-hover:text-sage-600"
+        >
+          <h3 className="text-lg font-semibold leading-snug tracking-tight sm:text-xl">
+            {article.title}
+          </h3>
+        </Link>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
+          {article.excerpt}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {article.tags.map((tag) => (
+            <span
+              key={tag}
+              className="border border-line px-2 py-1 font-mono text-[10px] text-muted"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <Link
+          href={`/blog/${article.slug}`}
+          className="mt-5 inline-flex w-fit items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink"
+        >
+          Read article <HiOutlineArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </article>
+  );
+}

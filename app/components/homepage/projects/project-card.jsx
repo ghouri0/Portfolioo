@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import {
@@ -25,140 +25,110 @@ const icons = {
   plane: FaPlaneDeparture,
 };
 
-const accents = {
-  sage: { from: "#dcebd6", to: "#f3f0e2", fg: "#375b45" },
-  clay: { from: "#f6dccb", to: "#fbf1e6", fg: "#9a5a38" },
-  sky: { from: "#d8e8ee", to: "#f2f1e6", fg: "#3b6a7d" },
-  rose: { from: "#f3d9d9", to: "#fbf0e8", fg: "#9a4d54" },
-  mint: { from: "#d3ede2", to: "#f3f1e3", fg: "#2f7a5e" },
-  sand: { from: "#ece3cc", to: "#faf5e8", fg: "#7a6a3a" },
-};
-
 const VISIBLE_TOOLS = 5;
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index, isActive }) {
   const Icon = icons[project.icon] ?? FaStore;
-  const a = accents[project.accent] ?? accents.sage;
   const [expanded, setExpanded] = useState(false);
-
-  // Gentle 3D tilt for mouse users only (touch gets a press animation instead)
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const rx = useSpring(tiltX, { stiffness: 180, damping: 18 });
-  const ry = useSpring(tiltY, { stiffness: 180, damping: 18 });
-  const onMove = (e) => {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    tiltY.set(((e.clientX - r.left) / r.width - 0.5) * 7);
-    tiltX.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
-  };
-  const reset = () => {
-    tiltX.set(0);
-    tiltY.set(0);
-  };
-
   const tools = expanded ? project.tools : project.tools.slice(0, VISIBLE_TOOLS);
   const hidden = project.tools.length - VISIBLE_TOOLS;
 
   return (
     <motion.li
       layout
-      initial={{ opacity: 0, y: 28, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.94 }}
-      transition={{ duration: 0.5, delay: Math.min(index, 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="list-none"
-      style={{ perspective: 900 }}
+      data-project-slide
+      aria-current={isActive ? "true" : undefined}
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: isActive ? 1 : 0.42, scale: isActive ? 1 : 0.94 }}
+      exit={{ opacity: 0, scale: 0.92 }}
+      transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.045, ease: [0.22, 1, 0.36, 1] }}
+      className="w-[min(88vw,840px)] shrink-0 snap-center list-none"
     >
       <motion.article
-        onPointerMove={onMove}
-        onPointerLeave={reset}
-        whileHover={{ y: -6 }}
-        whileTap={{ scale: 0.985 }}
-        style={{ rotateX: rx, rotateY: ry }}
-        className="group card-soft flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl hover:shadow-ink/10"
+        whileHover={{ y: isActive ? -4 : -1 }}
+        className={`group grid h-full overflow-hidden border transition-colors duration-300 xl:grid-cols-[minmax(17rem,0.76fr)_minmax(0,1.24fr)] ${
+          isActive
+            ? "border-[#f5f5f5] bg-[#f5f5f5] text-[#121212] shadow-[0_24px_70px_-35px_rgba(245,245,245,0.35)]"
+            : "border-line bg-card text-ink"
+        }`}
       >
-        {/* Project preview */}
-        <div
-          className={`relative h-36 overflow-hidden sm:h-40 ${project.image ? "bg-sand" : "shimmer"}`}
-          style={{ background: `linear-gradient(135deg, ${a.from}, ${a.to})` }}
-        >
+        <div className="relative order-1 aspect-[2/1] w-full overflow-hidden border-b border-line bg-[#171717] xl:order-2 xl:self-center xl:border-b-0 xl:border-l xl:border-black/10">
           {project.image ? (
             <Image
               src={project.image}
               alt={`${project.name} website preview`}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              className="object-cover object-top"
+              sizes="(max-width: 1279px) 88vw, 520px"
+              className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
             />
-          ) : <>
-          {/* Floating shapes for projects without a supplied screenshot */}
-          <motion.span
-            aria-hidden
-            animate={{ y: [0, -10, 0], x: [0, 6, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-40"
-            style={{ background: a.fg }}
-          />
-          <motion.span
-            aria-hidden
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute -bottom-8 left-10 h-24 w-24 rounded-full bg-white/50"
-          />
-          {/* skeleton "UI" lines */}
-          <div aria-hidden className="absolute bottom-4 left-5 flex flex-col gap-1.5 opacity-70">
-            <span className="h-1.5 w-20 rounded-full bg-white/80" />
-            <span className="h-1.5 w-12 rounded-full bg-white/60" />
-          </div>
-
-          <motion.div
-            whileHover={{ rotate: -8, scale: 1.08 }}
-            transition={{ type: "spring", stiffness: 300, damping: 14 }}
-            className="absolute left-5 top-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/70 shadow-sm backdrop-blur"
-            style={{ color: a.fg }}
-          >
-            <Icon className="h-6 w-6" />
-          </motion.div>
-
-          <span
-            className="absolute right-4 top-4 font-display text-sm font-semibold tabular-nums"
-            style={{ color: a.fg }}
-          >
+          ) : (
+            <div className="flex h-full items-center justify-between px-7 text-slate-100 sm:px-9">
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-sage-500">
+                  Engineering project
+                </p>
+                <p className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{project.name}</p>
+              </div>
+              <Icon aria-hidden className="h-10 w-10 text-sage-500 sm:h-12 sm:w-12" />
+            </div>
+          )}
+          <span className="absolute right-3 top-3 border border-white/20 bg-[#121212]/90 px-2 py-1 font-mono text-[10px] font-semibold tracking-widest text-white">
             {String(project.id).padStart(2, "0")}
           </span>
-          </>}
         </div>
 
-        {/* Body */}
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="order-2 flex flex-col p-5 sm:p-7 xl:order-1 xl:justify-center xl:p-8">
           <div className="flex flex-wrap gap-1.5">
-            {project.categories.map((c) => (
-              <span key={c} className="rounded-full bg-sage-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-sage-700">
-                {c}
+            {project.categories.map((category) => (
+              <span
+                key={category}
+                className={`border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                  isActive ? "border-black/15 text-black/60" : "border-line text-muted"
+                }`}
+              >
+                {category}
               </span>
             ))}
           </div>
 
-          <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
-          <p className="text-sm font-medium text-sage-700">{project.tagline}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
+          <h3 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">{project.name}</h3>
+          <p className={`mt-2 text-sm font-medium sm:text-base ${isActive ? "text-black/80" : "text-ink"}`}>
+            {project.tagline}
+          </p>
+          <p className={`mt-3 text-sm leading-relaxed ${isActive ? "text-black/65" : "text-muted"}`}>
+            {project.description}
+          </p>
 
-          <p className="mt-4 text-xs text-muted">
-            Role: <span className="font-medium text-ink">{project.role}</span>
+          <p className={`mt-5 border-t pt-3 font-mono text-[10px] uppercase tracking-wider ${
+            isActive ? "border-black/15 text-black/60" : "border-line text-muted"
+          }`}>
+            Role <span className={`ml-2 font-sans font-medium normal-case tracking-normal ${
+              isActive ? "text-black" : "text-ink"
+            }`}>{project.role}</span>
           </p>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {tools.map((t) => (
-              <span key={t} className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs text-ink transition-colors group-hover:border-sage-300">
-                {t}
+            {tools.map((tool) => (
+              <span
+                key={tool}
+                className={`border px-2 py-1 font-mono text-[10px] transition-colors ${
+                  isActive
+                    ? "border-black/15 text-black/65"
+                    : "border-line text-muted group-hover:border-sage-300 group-hover:text-ink"
+                }`}
+              >
+                {tool}
               </span>
             ))}
             {hidden > 0 && (
               <button
                 type="button"
-                onClick={() => setExpanded((p) => !p)}
-                className="rounded-full border border-dashed border-sage-300 px-2.5 py-1 text-xs font-medium text-sage-700 transition hover:bg-sage-50"
+                onClick={() => setExpanded((previous) => !previous)}
+                className={`border border-dashed px-2 py-1 font-mono text-[10px] transition ${
+                  isActive
+                    ? "border-black/30 text-black hover:bg-black/5"
+                    : "border-sage-300 text-sage-700 hover:bg-sage-50"
+                }`}
                 aria-expanded={expanded}
               >
                 {expanded ? "Show less" : `+${hidden} more`}
@@ -166,22 +136,41 @@ export default function ProjectCard({ project, index }) {
             )}
           </div>
 
-          {(project.demo || project.code) && (
-            <div className="mt-5 flex gap-3 pt-1">
-              {project.demo && (
-                <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition hover:bg-sage-700">
-                  Live demo <HiOutlineArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-              {project.code && (
-                <a href={project.code} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-semibold transition hover:border-sage-300">
-                  <FaGithub className="h-3.5 w-3.5" /> Code
-                </a>
-              )}
-            </div>
-          )}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                  isActive ? "bg-[#121212] text-white" : "bg-ink text-paper"
+                }`}
+              >
+                Live project <HiOutlineArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ) : (
+              <a
+                href="#contact"
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                  isActive ? "bg-[#121212] text-white" : "bg-ink text-paper"
+                }`}
+              >
+                Discuss project <HiOutlineArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.code && (
+              <a
+                href={project.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                  isActive ? "border-black/20 text-black" : "border-line text-ink"
+                }`}
+              >
+                <FaGithub className="h-3.5 w-3.5" /> Code
+              </a>
+            )}
+          </div>
         </div>
       </motion.article>
     </motion.li>

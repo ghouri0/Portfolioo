@@ -72,12 +72,12 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Skills"
-          title="The toolbox"
-          text="Technologies I use to design, build and ship, grouped by what they're for."
+          eyebrow="04 / Capabilities"
+          title="A considered toolbox."
+          text="A practical mix of technologies for designing, building and shipping complete products."
         />
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-10 md:grid-cols-2">
           {skillGroups.map((group, gi) => (
             <motion.div
               key={group.title}
@@ -85,17 +85,22 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.55, delay: (gi % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="card-soft p-5 sm:p-6"
+              className="border-t border-line py-6 sm:py-7"
             >
-              <h3 className="text-lg font-semibold">{group.title}</h3>
-              <p className="text-sm text-muted">{group.blurb}</p>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">{group.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{group.blurb}</p>
+                </div>
+                <span className="font-mono text-[10px] text-muted">{String(gi + 1).padStart(2, "0")}</span>
+              </div>
 
               <motion.ul
                 variants={container}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, margin: "-40px" }}
-                className="mt-4 flex flex-wrap gap-2"
+                className="mt-5 flex flex-wrap gap-2"
               >
                 {group.items.map((item) => {
                   const Icon = icons[item.icon] ?? FaPlug;
@@ -105,7 +110,7 @@ export default function Skills() {
                       variants={pop}
                       whileHover={{ y: -3 }}
                       whileTap={{ scale: 0.95 }}
-                      className="chip cursor-default py-1.5 transition-colors hover:border-sage-300 hover:bg-sage-50"
+                      className="inline-flex cursor-default items-center gap-2 border border-line px-3 py-2 text-xs text-muted transition-colors hover:border-sage-400 hover:text-ink"
                     >
                       <Icon className="h-3.5 w-3.5 text-sage-600" aria-hidden />
                       {item.name}

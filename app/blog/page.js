@@ -1,47 +1,30 @@
-// @flow strict
-
-import { personalData } from "@/utils/data/personal-data";
+import { articles } from "@/utils/data/articles";
 import BlogCard from "../components/homepage/blog/blog-card";
 
-// Fetch on request so builds never depend on dev.to being reachable
-export const dynamic = "force-dynamic";
-
-async function getBlogs() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
-  }
-
-  const data = await res.json();
-  return data;
+export const metadata = {
+  title: "Articles | Muhammad Ali",
+  description:
+    "Practical notes on marketplace payments, real-time systems and AI-powered product engineering.",
 };
 
-async function page() {
-  const blogs = await getBlogs();
-
+export default function BlogPage() {
   return (
-    <div className="py-8">
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-2xl rounded-md">
-            All Blog
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
+    <main className="container-x section">
+      <header className="mb-10 border-b border-line pb-6 lg:mb-14">
+        <p className="eyebrow">06 / Writing</p>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+          Articles
+        </h1>
+        <p className="mt-3 max-w-xl text-muted">
+          Practical notes on software, systems and the decisions behind useful products.
+        </p>
+      </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        {
-          blogs.map((blog, i) => (
-            blog?.cover_image &&
-            <BlogCard blog={blog} key={i} />
-          ))
-        }
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {articles.map((article) => (
+          <BlogCard key={article.slug} article={article} />
+        ))}
       </div>
-    </div>
+    </main>
   );
-};
-
-export default page;
+}
