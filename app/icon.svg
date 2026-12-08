@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121212" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#666" />
+  <text x="32" y="41" fill="#f5f5f5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" letter-spacing="-2" text-anchor="middle">MA</text>
+  <circle cx="51" cy="14" r="3" fill="#a6a6a6" />
+</svg>

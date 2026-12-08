@@ -1,14 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { HiOutlineArrowDownTray, HiOutlineArrowUpRight } from "react-icons/hi2";
+import { HiOutlineArrowDown, HiOutlineArrowUpRight } from "react-icons/hi2";
 import { personalData } from "@/utils/data/personal-data";
 
-const words = ["Scalable Web Apps", "Payment Platforms", "AI-Powered Products", "Real Time Experiences"];
-const longestWord = "Real Time Experiences";
+const words = ["scalable products", "payment platforms", "AI experiences", "real-time systems"];
+const longestWord = "payment platforms";
 
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
@@ -17,11 +16,15 @@ const fadeUp = {
 };
 
 function RotatingWord() {
-  const [i, setI] = useState(0);
+  const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
-    const t = setInterval(() => setI((p) => (p + 1) % words.length), 2600);
-    return () => clearInterval(t);
-  }, []);
+    if (reduceMotion) return;
+    const timer = setInterval(() => setIndex((current) => (current + 1) % words.length), 2600);
+    return () => clearInterval(timer);
+  }, [reduceMotion]);
+
   return (
     <span className="relative inline-grid max-w-full align-bottom">
       <span aria-hidden className="invisible col-start-1 row-start-1 max-w-full italic">
@@ -29,128 +32,110 @@ function RotatingWord() {
       </span>
       <AnimatePresence mode="wait">
         <motion.span
-          key={words[i]}
+          key={words[index]}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.35 }}
-          className="col-start-1 row-start-1 inline-block max-w-full italic text-sage-600"
+          className="col-start-1 row-start-1 inline-block max-w-full text-sage-600"
         >
-          {words[i]}
+          {words[index]}
         </motion.span>
       </AnimatePresence>
     </span>
   );
 }
 
-const floaters = [
-  { label: "React & Next.js", className: "left-0 top-10 sm:-left-6", delay: 0 },
-  { label: "Node & NestJS", className: "right-0 top-1/3 sm:-right-6", delay: 0.8 },
-  { label: "Stripe · OpenAI", className: "bottom-8 left-2 sm:-left-4", delay: 1.6 },
-];
-
 export default function HeroSection() {
+  const socials = [
+    { href: personalData.github, label: "GitHub", Icon: FaGithub },
+    { href: personalData.linkedIn, label: "LinkedIn", Icon: FaLinkedinIn },
+  ];
+
   return (
-    <section id="hero" className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-16">
-      <div className="container-x">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Photo (first on mobile, like an app profile header) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative order-1 mx-auto w-full max-w-[13.5rem] sm:max-w-xs lg:order-2 lg:max-w-sm"
-          >
-            <div className="absolute -inset-3 -z-10 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-b from-sage-200 to-clay-100 opacity-80 blur-xl" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line bg-sand shadow-xl shadow-ink/10">
-              <Image
-                src={personalData.profile}
-                alt="Portrait of Muhammad Ali"
-                fill
-                priority
-                sizes="(max-width: 640px) 60vw, 360px"
-                className="object-cover object-top"
-              />
-            </div>
+    <section
+      id="hero"
+      className="relative isolate flex min-h-[78svh] flex-col justify-center overflow-hidden py-16 sm:min-h-[82svh] sm:py-20 lg:min-h-[calc(100svh-4rem)]"
+    >
+      <div aria-hidden className="orbit -right-[22rem] -top-[24rem] h-[56rem] w-[56rem]" />
+      <div aria-hidden className="stripe-field absolute -bottom-4 -left-20 h-36 w-72 opacity-40 sm:h-52 sm:w-[34rem]" />
 
-            {floaters.map((f) => (
-              <motion.span
-                key={f.label}
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: f.delay }}
-                className={`chip absolute shadow-md shadow-ink/5 ${f.className}`}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-sage-500" />
-                {f.label}
-              </motion.span>
-            ))}
-          </motion.div>
-
-          {/* Copy */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="order-2 flex flex-col items-center gap-5 text-center lg:order-1 lg:items-start lg:text-left"
-          >
-            <motion.span variants={fadeUp} className="chip">
-              <span className="pulse-dot h-2 w-2 rounded-full bg-sage-500" />
-              Open to remote opportunities
-            </motion.span>
-
-            <motion.h1
-              variants={fadeUp}
-              className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
-            >
-              Hi, I&apos;m Muhammad.
-              <br />
-              I build <RotatingWord />
-            </motion.h1>
-
-            <motion.p variants={fadeUp} className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {personalData.intro}
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <motion.a
-                whileTap={{ scale: 0.96 }}
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-sage-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-sage-600/25 transition hover:bg-sage-700"
-              >
-                View projects <HiOutlineArrowUpRight className="h-4 w-4" />
-              </motion.a>
-              <motion.a
-                whileTap={{ scale: 0.96 }}
-                href={personalData.resume}
-                download="Muhammad_Ali_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-sm font-semibold text-ink transition hover:border-sage-300"
-              >
-                <HiOutlineArrowDownTray className="h-4 w-4" /> Get resume
-              </motion.a>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="flex items-center gap-3">
-              {[
-                { href: personalData.github, label: "GitHub", Icon: FaGithub },
-                { href: personalData.linkedIn, label: "LinkedIn", Icon: FaLinkedinIn },
-              ].map(({ href, label, Icon }) => (
-                <motion.a
-                  key={label}
-                  whileHover={{ y: -3 }}
-                  whileTap={{ scale: 0.92 }}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:text-sage-600"
-                >
-                  <Icon className="h-[18px] w-[18px]" />
-                </motion.a>
-              ))}
-            </motion.div>
-          </motion.div>
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        animate="visible"
+        className="container-x relative z-10"
+      >
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
+          <motion.p variants={fadeUp} className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:text-xs">
+            Muhammad Ali <span className="px-2 text-ink">/</span> Full-stack developer
+          </motion.p>
+          <motion.p variants={fadeUp} className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:text-xs">
+            Rawalpindi, Pakistan <span className="px-2 text-ink">/</span> Available for opportunities
+          </motion.p>
         </div>
-      </div>
+
+        <motion.div variants={fadeUp} className="relative">
+          <span aria-hidden className="absolute -left-1 top-4 hidden gap-2 sm:flex">
+            {[0, 1, 2].map((dot) => (
+              <span key={dot} className="h-2 w-2 rounded-full bg-ink" />
+            ))}
+          </span>
+          <h1 className="font-mono text-[clamp(3rem,10vw,8.5rem)] font-medium leading-[0.94] tracking-[-0.075em] text-ink">
+            Full-stack
+            <br />
+            <span className="inline-block sm:ml-[18vw]">Developer</span>
+          </h1>
+          <span aria-hidden className="absolute -bottom-2 right-0 hidden gap-2 sm:flex">
+            {[0, 1, 2].map((dot) => (
+              <span key={dot} className="h-2 w-2 rounded-full bg-ink" />
+            ))}
+          </span>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          className="mt-7 grid gap-6 sm:mt-9 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+        >
+          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Crafting <RotatingWord /> for people and businesses. {personalData.intro}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+            <motion.a
+              whileTap={{ scale: 0.96 }}
+              href="#projects"
+              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-wide text-paper transition-colors hover:bg-white"
+            >
+              Selected work <HiOutlineArrowUpRight className="h-4 w-4" />
+            </motion.a>
+            <motion.a
+              whileTap={{ scale: 0.96 }}
+              href={personalData.resume}
+              download="Muhammad_Ali_Resume.pdf"
+              aria-label="Download resume"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-ink hover:text-paper"
+            >
+              <HiOutlineArrowDown className="h-4 w-4" />
+            </motion.a>
+            {socials.map(({ href, label, Icon }) => (
+              <motion.a
+                key={label}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/30 bg-white/[0.06] px-4 font-mono text-xs font-semibold uppercase tracking-wide text-ink shadow-sm transition-colors hover:border-white hover:bg-white/10"
+              >
+                <Icon className="h-4 w-4" aria-hidden />
+                {label}
+                <HiOutlineArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden />
+              </motion.a>
+            ))}
+          </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

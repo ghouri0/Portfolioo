@@ -1,5 +1,5 @@
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fira_Code, Open_Sans } from "next/font/google";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/footer";
@@ -8,22 +8,24 @@ import Navbar from "./components/navbar";
 import Providers from "./components/providers";
 import "./css/globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-open-sans",
   display: "swap",
 });
-const fraunces = Fraunces({
+const firaCode = Fira_Code({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-fira-code",
   display: "swap",
 });
-
 const siteUrl = "https://muhammad-ali-gold.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: "Muhammad Ali | Full Stack Developer (React, Next.js, Node.js)",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+  },
   description:
     "Full stack developer building scalable web apps with React, Next.js, Node.js, GraphQL and payments. See projects like CraftNest, HireMate and TripMind.",
   openGraph: {
@@ -41,21 +43,14 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f4ec",
+  themeColor: "#121212",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${openSans.variable} ${firaCode.variable}`}>
       <body>
         <Providers>
-          {/* Ambient background */}
-          <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-            <div className="blob -left-24 -top-24 h-80 w-80 bg-sage-200" />
-            <div className="blob -right-20 top-1/3 h-72 w-72 bg-clay-100" style={{ animationDelay: "-6s" }} />
-            <div className="blob -bottom-24 left-1/4 h-80 w-80 bg-sage-100" style={{ animationDelay: "-12s" }} />
-          </div>
-
           <ToastContainer />
           <Navbar />
           <main className="relative">{children}</main>

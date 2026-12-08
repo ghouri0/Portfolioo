@@ -2,31 +2,32 @@
 
 /* Fonts are injected as CSS variables by next/font in layout.js */
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Natural, light palette: warm paper, sage greens, a touch of clay */
+/* Monochrome palette based on the reference portfolio. */
 @theme {
-  --color-paper: #f7f4ec;
-  --color-card: #fffdf8;
-  --color-sand: #efe9db;
-  --color-line: #e4ddcb;
-  --color-ink: #1f2d26;
-  --color-muted: #5f6d64;
+  --color-paper: #121212;
+  --color-card: #171717;
+  --color-sand: #3d3d3d;
+  --color-line: #3d3d3d;
+  --color-ink: #f5f5f5;
+  --color-muted: #a6a6a6;
 
-  --color-sage-50: #f1f6ee;
-  --color-sage-100: #e3eede;
-  --color-sage-200: #c9ddc1;
-  --color-sage-300: #a6c79c;
-  --color-sage-400: #7fae80;
-  --color-sage-500: #5b8a6b;
-  --color-sage-600: #467356;
-  --color-sage-700: #375b45;
+  --color-sage-50: #202020;
+  --color-sage-100: #292929;
+  --color-sage-200: #3d3d3d;
+  --color-sage-300: #666666;
+  --color-sage-400: #858585;
+  --color-sage-500: #a6a6a6;
+  --color-sage-600: #f5f5f5;
+  --color-sage-700: #ffffff;
 
-  --color-clay-100: #f6e4d8;
-  --color-clay-300: #e3b496;
-  --color-clay-500: #c9805a;
+  --color-clay-100: #292929;
+  --color-clay-300: #858585;
+  --color-clay-500: #a6a6a6;
 }
 
 @layer base {
@@ -64,10 +65,10 @@
     .container-x { padding-inline: 2rem; }
   }
   .section {
-    padding-block: 4rem;
+    padding-block: 4.5rem;
   }
   @media (min-width: 768px) {
-    .section { padding-block: 6rem; }
+    .section { padding-block: 7rem; }
   }
   .eyebrow {
     font-size: 0.75rem;
@@ -79,8 +80,7 @@
   .card-soft {
     background: var(--color-card);
     border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
-    box-shadow: 0 1px 0 rgba(31, 45, 38, 0.03), 0 12px 32px -18px rgba(31, 45, 38, 0.18);
+    box-shadow: 0 8px 30px -24px rgba(0, 0, 0, 0.9);
   }
   .chip {
     display: inline-flex;
@@ -97,49 +97,38 @@
   .pb-safe {
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   }
-}
-
-/* Ambient background blobs */
-.blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  animation: floaty 18s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes floaty {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(24px, -30px, 0) scale(1.08); }
-}
-
-/* Soft shimmer used on project covers */
-@keyframes shimmer {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(220%); }
-}
-.shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: translateX(-120%);
-}
-.group:hover .shimmer::after,
-.group:focus-within .shimmer::after {
-  animation: shimmer 1.4s ease;
-}
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(91, 138, 107, 0.45); }
-  100% { box-shadow: 0 0 0 10px rgba(91, 138, 107, 0); }
-}
-.pulse-dot {
-  animation: pulse-ring 1.8s ease-out infinite;
+  .project-track {
+    --slide-width: min(88vw, 52.5rem);
+    padding-inline: max(0px, calc((100% - var(--slide-width)) / 2));
+    scrollbar-width: none;
+    scroll-padding-inline: max(0px, calc((100% - var(--slide-width)) / 2));
+    overscroll-behavior-x: contain;
+  }
+  .project-track::-webkit-scrollbar { display: none; }
+  .orbit {
+    position: absolute;
+    border: 1px solid rgba(245, 245, 245, 0.16);
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .stripe-field {
+    background: repeating-linear-gradient(
+      135deg,
+      transparent 0 0.55rem,
+      rgba(245, 245, 245, 0.8) 0.55rem 0.72rem
+    );
+    clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blob, .pulse-dot, .group:hover .shimmer::after { animation: none !important; }
+  .pulse-dot { animation: none; }
 }
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(242, 243, 244, 0.35); }
+  100% { box-shadow: 0 0 0 8px rgba(242, 243, 244, 0); }
+}
+.pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
