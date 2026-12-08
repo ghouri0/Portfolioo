@@ -1,39 +1,23 @@
-// @flow strict
-import Link from 'next/link';
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
+import Link from "next/link";
+import { personalData } from "@/utils/data/personal-data";
 
-function Footer() {
+export default function Footer() {
   return (
- <div className="relative border-t border-[#16f2b3]/20 bg-[#0b1a16] text-white">
-  {/* subtle top divider */}
-  <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-1/3 bg-gradient-to-r from-transparent via-[#16f2b3]/40 to-transparent" />
-
-  <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6 lg:py-8">
-    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-
-      {/* Left */}
-      <p className="text-xs md:text-sm text-white/70">
-        © {new Date().getFullYear()} · Built & Designed by{" "}
-        <Link
-          target="_blank"
-          href="https://www.linkedin.com/in/muhammad-ali1122/"
-          className="text-[#16f2b3] hover:underline underline-offset-4"
-        >
-          Muhammad Ali
-        </Link>
-      </p>
-
-      {/* Right */}
-      <p className="text-xs md:text-sm text-white/40 tracking-wide">
-        Full-Stack Developer · MERN Stack
-      </p>
-
-    </div>
-  </div>
-</div>
-
+    <footer className="border-t border-line pb-28 md:pb-0">
+      <div className="container-x flex flex-col gap-3 py-8 md:flex-row md:items-center md:justify-between">
+        <p className="text-sm text-muted">
+          © {new Date().getFullYear()} · Designed and built by{" "}
+          <Link
+            href={personalData.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-sage-700 underline-offset-4 hover:underline"
+          >
+            Muhammad Ali
+          </Link>
+        </p>
+        <p className="text-sm text-muted/80">Next.js · Tailwind CSS · Framer Motion</p>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

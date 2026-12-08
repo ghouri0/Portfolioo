@@ -1,188 +1,153 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { HiOutlineDownload } from "react-icons/hi";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { HiOutlineArrowDownTray, HiOutlineArrowUpRight } from "react-icons/hi2";
 import { personalData } from "@/utils/data/personal-data";
 
-/* ---------------- ANIMATION VARIANTS ---------------- */
+const words = ["Scalable Web Apps", "Payment Platforms", "AI-Powered Products", "Real Time Experiences"];
+const longestWord = "Real Time Experiences";
 
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((p) => (p + 1) % words.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-grid max-w-full align-bottom">
+      <span aria-hidden className="invisible col-start-1 row-start-1 max-w-full italic">
+        {longestWord}
+      </span>
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={words[i]}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -14 }}
+          transition={{ duration: 0.35 }}
+          className="col-start-1 row-start-1 inline-block max-w-full italic text-sage-600"
+        >
+          {words[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
-const scaleFade = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
-/* ---------------- COMPONENT ---------------- */
+const floaters = [
+  { label: "React & Next.js", className: "left-0 top-10 sm:-left-6", delay: 0 },
+  { label: "Node & NestJS", className: "right-0 top-1/3 sm:-right-6", delay: 0.8 },
+  { label: "Stripe · OpenAI", className: "bottom-8 left-2 sm:-left-4", delay: 1.6 },
+];
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden py-10 sm:py-14 lg:py-24" id="hero">
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <motion.div
-          animate={{ opacity: [0.2, 0.35, 0.2] }}
-          transition={{ duration: 6, repeat: Infinity }}
-          className="absolute top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
-        />
-      </div>
+    <section id="hero" className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-16">
+      <div className="container-x">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Photo (first on mobile, like an app profile header) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative order-1 mx-auto w-full max-w-[13.5rem] sm:max-w-xs lg:order-2 lg:max-w-sm"
+          >
+            <div className="absolute -inset-3 -z-10 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-b from-sage-200 to-clay-100 opacity-80 blur-xl" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line bg-sand shadow-xl shadow-ink/10">
+              <Image
+                src={personalData.profile}
+                alt="Portrait of Muhammad Ali"
+                fill
+                priority
+                sizes="(max-width: 640px) 60vw, 360px"
+                className="object-cover object-top"
+              />
+            </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* ================= LEFT CONTENT ================= */}
+            {floaters.map((f) => (
+              <motion.span
+                key={f.label}
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: f.delay }}
+                className={`chip absolute shadow-md shadow-ink/5 ${f.className}`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-sage-500" />
+                {f.label}
+              </motion.span>
+            ))}
+          </motion.div>
+
+          {/* Copy */}
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="visible"
-            className="order-2 lg:order-1 flex flex-col gap-6 text-center lg:text-left"
+            className="order-2 flex flex-col items-center gap-5 text-center lg:order-1 lg:items-start lg:text-left"
           >
+            <motion.span variants={fadeUp} className="chip">
+              <span className="pulse-dot h-2 w-2 rounded-full bg-sage-500" />
+              Open to remote opportunities
+            </motion.span>
+
             <motion.h1
               variants={fadeUp}
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white"
+              className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Building modern web experiences
+              Hi, I&apos;m Muhammad.
+              <br />
+              I build <RotatingWord />
             </motion.h1>
 
-            <motion.p
-              variants={fadeUp}
-              className="mx-auto max-w-xl text-sm sm:text-base text-white/70 lg:mx-0"
-            >
-              I’m a full-stack developer specializing in scalable web
-              applications using React, Next.js, and Node.js. I focus on clean
-              architecture, performance, and long-term maintainability.
+            <motion.p variants={fadeUp} className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              {personalData.intro}
             </motion.p>
 
-            <motion.div
-              variants={fadeUp}
-              className="flex flex-wrap items-center justify-center gap-4 lg:justify-start"
-            >
-              <a
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <motion.a
+                whileTap={{ scale: 0.96 }}
                 href="#projects"
-                className="rounded-lg bg-emerald-500/10 px-6 py-3 text-sm font-medium text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all duration-300"
+                className="inline-flex items-center gap-2 rounded-full bg-sage-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-sage-600/25 transition hover:bg-sage-700"
               >
-                View Projects
-              </a>
-
-              <a
-                href="#contact"
-                className="text-sm font-medium text-white/70 hover:text-white transition-colors"
+                View projects <HiOutlineArrowUpRight className="h-4 w-4" />
+              </motion.a>
+              <motion.a
+                whileTap={{ scale: 0.96 }}
+                href={personalData.resume}
+                download="Muhammad_Ali_Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-sm font-semibold text-ink transition hover:border-sage-300"
               >
-                Contact Me →
-              </a>
+                <HiOutlineArrowDownTray className="h-4 w-4" /> Get resume
+              </motion.a>
             </motion.div>
-          </motion.div>
 
-          {/* ================= RIGHT CARD ================= */}
-          <motion.div
-            variants={scaleFade}
-            initial="hidden"
-            animate="visible"
-            whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 120 }}
-            className="order-1 lg:order-2 relative rounded-2xl border border-emerald-900/30 bg-gradient-to-br from-[#07120f] via-[#0b1c16] to-[#07120f] p-6 sm:p-8 lg:p-10 shadow-[0_0_50px_rgba(16,185,129,0.08)]"
-          >
-            {/* Accent line */}
-            <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
-
-            <div className="flex flex-col gap-6">
-              {/* Header */}
-              <div>
-                <h2 className="text-xl sm:text-2xl font-semibold text-white">
-                  Muhammad Ali
-                </h2>
-                <p className="mt-1 text-sm text-emerald-400">
-                  Full-Stack Developer · MERN
-                </p>
-              </div>
-
-              {/* Summary */}
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                I build secure, high-performance applications using modern
-                JavaScript frameworks and backend technologies. Passionate about
-                solving real-world problems with clean solutions.
-              </p>
-
-              {/* Skills */}
-              <div className="flex flex-wrap gap-2.5">
-                {[
-                  "React & Next.js",
-                  "Node & NestJS",
-                  "REST & GraphQL",
-                  "Databases",
-                  "Docker",
-                ].map((skill) => (
-                  <motion.span
-                    key={skill}
-                    whileHover={{ scale: 1.06 }}
-                    transition={{ duration: 0.2 }}
-                    className="rounded-full border border-emerald-900/40 bg-emerald-900/10 px-3.5 py-1.5 text-xs sm:text-sm text-emerald-300"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <a
-                  href="/CV.pdf"
-                  download="Muhammad_Ali_Resume.pdf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40
-  bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-300
-  hover:bg-emerald-500/20 transition-all duration-300"
+            <motion.div variants={fadeUp} className="flex items-center gap-3">
+              {[
+                { href: personalData.github, label: "GitHub", Icon: FaGithub },
+                { href: personalData.linkedIn, label: "LinkedIn", Icon: FaLinkedinIn },
+              ].map(({ href, label, Icon }) => (
+                <motion.a
+                  key={label}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.92 }}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:text-sage-600"
                 >
-                  <HiOutlineDownload className="text-lg" />
-                  Get Resume
-                </a>
-
-                <div className="flex items-center gap-3">
-                  <motion.a
-                    whileHover={{ scale: 1.15 }}
-                    whileTap={{ scale: 0.95 }}
-                    href={personalData.linkedIn}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="rounded-full border border-emerald-900/40 p-2.5 text-white/70 hover:text-emerald-400 hover:border-emerald-400 transition-all duration-300"
-                  >
-                    <FaLinkedinIn className="text-lg" />
-                  </motion.a>
-
-                  <motion.a
-                    whileHover={{ scale: 1.15 }}
-                    whileTap={{ scale: 0.95 }}
-                    href={personalData.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="rounded-full border border-emerald-900/40 p-2.5 text-white/70 hover:text-emerald-400 hover:border-emerald-400 transition-all duration-300"
-                  >
-                    <FaGithub className="text-lg" />
-                  </motion.a>
-                </div>
-              </div>
-            </div>
+                  <Icon className="h-[18px] w-[18px]" />
+                </motion.a>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
       </div>

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Fonts are injected as CSS variables by next/font in layout.js */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+/* Natural, light palette: warm paper, sage greens, a touch of clay */
+@theme {
+  --color-paper: #f7f4ec;
+  --color-card: #fffdf8;
+  --color-sand: #efe9db;
+  --color-line: #e4ddcb;
+  --color-ink: #1f2d26;
+  --color-muted: #5f6d64;
+
+  --color-sage-50: #f1f6ee;
+  --color-sage-100: #e3eede;
+  --color-sage-200: #c9ddc1;
+  --color-sage-300: #a6c79c;
+  --color-sage-400: #7fae80;
+  --color-sage-500: #5b8a6b;
+  --color-sage-600: #467356;
+  --color-sage-700: #375b45;
+
+  --color-clay-100: #f6e4d8;
+  --color-clay-300: #e3b496;
+  --color-clay-500: #c9805a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-sage-200);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sage-500);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x { padding-inline: 2rem; }
+  }
+  .section {
+    padding-block: 4rem;
+  }
+  @media (min-width: 768px) {
+    .section { padding-block: 6rem; }
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-sage-600);
+  }
+  .card-soft {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 0 rgba(31, 45, 38, 0.03), 0 12px 32px -18px rgba(31, 45, 38, 0.18);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+}
+
+/* Ambient background blobs */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: floaty 18s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes floaty {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -30px, 0) scale(1.08); }
+}
+
+/* Soft shimmer used on project covers */
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%);
+}
+.group:hover .shimmer::after,
+.group:focus-within .shimmer::after {
+  animation: shimmer 1.4s ease;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(91, 138, 107, 0.45); }
+  100% { box-shadow: 0 0 0 10px rgba(91, 138, 107, 0); }
+}
+.pulse-dot {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob, .pulse-dot, .group:hover .shimmer::after { animation: none !important; }
+}

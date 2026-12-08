@@ -1,75 +1,81 @@
-import { projectsData } from "@/utils/data/projects-data";
-import Image from "next/image";
+"use client";
 
-const Projects = () => {
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { projectCategories, projectsData } from "@/utils/data/projects-data";
+import SectionHeading from "../../helper/section-heading";
+import ProjectCard from "./project-card";
+
+const projectDisplayOrder = ["Safra Travel", "Rethink", "Modelhaus", "CraftNest", "TripMind"];
+const orderedProjects = [...projectsData].sort((a, b) => {
+  const aOrder = projectDisplayOrder.indexOf(a.name);
+  const bOrder = projectDisplayOrder.indexOf(b.name);
+  return (aOrder === -1 ? projectDisplayOrder.length : aOrder) -
+    (bOrder === -1 ? projectDisplayOrder.length : bOrder);
+});
+
+export default function Projects() {
+  const [filter, setFilter] = useState("All");
+
+  const visible = useMemo(
+    () =>
+      filter === "All"
+        ? orderedProjects
+        : orderedProjects.filter((p) => p.categories.includes(filter)),
+    [filter]
+  );
+
   return (
-    <section
-      id="projects"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20"
-    >
-      {/* Section Header */}
-      <div className="mb-12 text-center lg:text-left">
-        <p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">
-          Projects
-        </p>
-        <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-          Selected Work
-        </h2>
-        <p className="mt-3 text-white/70 max-w-2xl mx-auto lg:mx-0">
-          I build web applications with a focus on performance, usability, and clean design. Here are some projects that showcase my skills in modern web development.
-        </p>
-      </div>
+    <section id="projects" className="section">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Projects"
+          title="Selected work"
+          text="Marketplaces, AI tools and platforms with real payments, real-time features and clean design."
+        />
 
-      {/* Projects Grid: 2 per row on large screens */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {projectsData.map((project, index) => (
+        {/* Filter pills: horizontally scrollable on small screens */}
+        <LayoutGroup>
           <div
-            key={index}
-            className="group relative hover:cursor-pointer flex flex-col justify-between rounded-2xl bg-[#0f1715] border border-emerald-900/20 p-6 sm:p-8 hover:shadow-xl hover:shadow-emerald-500/20 transition-transform duration-300 hover:-translate-y-1"
+            role="tablist"
+            aria-label="Filter projects"
+            className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
           >
-            {/* Optional Thumbnail */}
-            {project.image && (
-              <div className="relative w-full h-44 mb-4 rounded-xl overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.name}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            )}
-
-            {/* Project Name */}
-            <h3 className="text-white text-xl font-semibold tracking-tight mb-2">
-              {project.name}
-            </h3>
-
-            {/* Description */}
-            <p className="text-white/70 text-sm sm:text-base mb-3 leading-relaxed">
-              {project.description}
-            </p>
-
-            {/* Role */}
-            <p className="text-emerald-300 text-sm sm:text-base font-medium mb-4">
-              Role: {project.role}
-            </p>
-
-            {/* Tools */}
-            <div className="flex flex-wrap gap-2 mt-auto">
-              {project.tools.map((tool, i) => (
-                <span
-                  key={i}
-                  className="text-xs sm:text-sm bg-emerald-900/10 border border-emerald-900/30 px-3 py-1 rounded-full text-emerald-300 transition-colors duration-300 group-hover:bg-emerald-900/20 group-hover:text-white"
+            {projectCategories.map((c) => {
+              const active = filter === c;
+              return (
+                <button
+                  key={c}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(c)}
+                  className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    active ? "text-white" : "text-muted hover:text-ink"
+                  }`}
                 >
-                  {tool}
-                </span>
-              ))}
-            </div>
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter"
+                      className="absolute inset-0 -z-10 rounded-full bg-sage-600"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  {!active && <span className="absolute inset-0 -z-10 rounded-full border border-line bg-card" />}
+                  {c}
+                </button>
+              );
+            })}
           </div>
-        ))}
+
+          <motion.ul layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {visible.map((project, i) => (
+                <ProjectCard key={project.id} project={project} index={i} />
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+        </LayoutGroup>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

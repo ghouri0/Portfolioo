@@ -3,6 +3,9 @@
 import { personalData } from "@/utils/data/personal-data";
 import BlogCard from "../components/homepage/blog/blog-card";
 
+// Fetch on request so builds never depend on dev.to being reachable
+export const dynamic = "force-dynamic";
+
 async function getBlogs() {
   const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
 

@@ -1,112 +1,97 @@
-export const skillsData = [
-  'HTML',
-  'CSS',
-  'Javascript',
-  'Typescript',
-  'React',
-  'Next JS',
-  'Express',
-  'Tailwind',
-  'MongoDB',
-  'MySQL',
-  'PostgreSQL',
-  'Git',
-  "Graphql",
-  // 'AWS',
-  'Bootstrap',
-  'Docker',
-  // 'Go',
-  // 'Figma',
-  // 'Firebase',
-  'MaterialUI',
-  'Nginx',
-  // 'Strapi'
-]
+// icon keys are resolved in app/components/homepage/skills/index.jsx
+export const skillGroups = [
+  {
+    title: "Frontend",
+    blurb: "Fast, accessible interfaces",
+    items: [
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Angular", icon: "angular" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Material UI", icon: "mui" },
+      { name: "Redux", icon: "redux" },
+      { name: "HTML5", icon: "html" },
+      { name: "CSS3", icon: "css" },
+    ],
+  },
+  {
+    title: "Backend",
+    blurb: "APIs that scale",
+    items: [
+      { name: "Node.js", icon: "node" },
+      { name: "NestJS", icon: "nest" },
+      { name: "Express.js", icon: "express" },
+      { name: "GraphQL", icon: "graphql" },
+      { name: "REST APIs", icon: "api" },
+      { name: "Socket.io", icon: "socket" },
+      { name: "JWT & RBAC", icon: "jwt" },
+      { name: "Java", icon: "java" },
+    ],
+  },
+  {
+    title: "Databases",
+    blurb: "Modelling and speed",
+    items: [
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "PostgreSQL", icon: "postgres" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "Redis", icon: "redis" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Firebase", icon: "firebase" },
+      { name: "Sequelize", icon: "sequelize" },
+    ],
+  },
+  {
+    title: "AI & Integrations",
+    blurb: "Payments, maps and LLMs",
+    items: [
+      { name: "OpenAI API", icon: "openai" },
+      { name: "Stripe", icon: "stripe" },
+      { name: "Stripe Connect", icon: "stripe" },
+      { name: "Revolut", icon: "payments" },
+      { name: "Mapbox", icon: "mapbox" },
+      { name: "Cloudinary", icon: "cloud" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    blurb: "Ship and keep it running",
+    items: [
+      { name: "GCP", icon: "gcp" },
+      { name: "AWS S3", icon: "s3" },
+      { name: "DigitalOcean", icon: "digitalocean" },
+      { name: "Docker", icon: "docker" },
+      { name: "Nginx", icon: "nginx" },
+      { name: "CI/CD", icon: "cicd" },
+    ],
+  },
+  {
+    title: "Tools",
+    blurb: "How I work",
+    items: [
+      { name: "Git", icon: "git" },
+      { name: "Postman", icon: "postman" },
+      { name: "Jira", icon: "jira" },
+      { name: "Asana", icon: "asana" },
+    ],
+  },
+];
 
-// Choose your skills from below. Make sure it's in the same format and spelled correctly.
-// Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
-
-
-// AVAILABLE SKILLS
-
-/* 
-  HTML
-  CSS
-  JS 
-  React
-  Next JS
-  Nuxt JS
-  Node JS
-  Vue
-  Angular
-  Docker
-  Photoshop
-  Illustrator
-  Svelte
-  GCP
-  Azure
-  Fastify
-  Haxe
-  Ionic
-  Markdown
-  Microsoft Office
-  Picsart
-  Sketch
-  Unity
-  WolframAlpha
-  Adobe XD
-  After Effects
-  Bootstrap
-  Bulma
-  CapacitorJs
-  Coffeescript
-  MemSQL
-  C
-  C++
-  C#
-  Python
-  Java
-  Julia
-  Matlab
-  Swift
-  Ruby
-  Kotlin
-  Go
-  PHP
-  Flutter
-  Dart
-  Typescript
-  Swift
-  Git
-  Figma
-  Canva
-  Ubuntu
-  Bootstrap
-  MongoDB
-  Tailwind
-  ViteJS
-  VuetifyJS
-  MySQL
-  PostgreSQL
-  Prisma
-  AWS
-  Firebase
-  Blender
-  Premiere Pro
-  Adobe Audition
-  Deno
-  Django
-  Gimp
-  Graphql
-  Lightroom
-  MaterialUI
-  Nginx
-  Numpy
-  OpenCV
-  Pytorch
-  Selenium
-  Strapi
-  Tensorflow
-  Webex
-  Wordpress
-*/
+export const marqueeSkills = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "NestJS",
+  "GraphQL",
+  "TypeScript",
+  "MongoDB",
+  "PostgreSQL",
+  "Redis",
+  "Stripe",
+  "OpenAI",
+  "Docker",
+  "Socket.io",
+  "Tailwind CSS",
+];
